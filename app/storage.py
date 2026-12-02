@@ -5,7 +5,9 @@ from typing import Any
 DEFAULT_DB_PATH = "app/targets.db"
 
 
-def init_db(db_path: str = DEFAULT_DB_PATH) -> None:
+def init_db(db_path: str | None = None) -> None:
+    if db_path is None:
+        db_path = DEFAULT_DB_PATH
     connection = sqlite3.connect(db_path)
     cu = connection.cursor()
     cu.execute("""CREATE TABLE IF NOT EXISTS targets (
@@ -25,8 +27,10 @@ def add_target(
     target_type: str,
     address: str,
     port: int | None = None,
-    db_path: str = DEFAULT_DB_PATH,
+    db_path: str | None = None,
 ) -> dict[str, Any]:
+    if db_path is None:
+        db_path = DEFAULT_DB_PATH
     connection = sqlite3.connect(db_path)
     connection.row_factory = sqlite3.Row
     cu = connection.cursor()
@@ -42,7 +46,9 @@ def add_target(
     return dict(lastrow)
 
 
-def list_targets(db_path: str = DEFAULT_DB_PATH) -> list[dict[str, Any]]:
+def list_targets(db_path: str | None = None) -> list[dict[str, Any]]:
+    if db_path is None:
+        db_path = DEFAULT_DB_PATH
     connection = sqlite3.connect(db_path)
     connection.row_factory = sqlite3.Row
     cu = connection.cursor()
@@ -54,7 +60,9 @@ def list_targets(db_path: str = DEFAULT_DB_PATH) -> list[dict[str, Any]]:
     return lis
 
 
-def get_target(target_id: int, db_path: str = DEFAULT_DB_PATH) -> dict[str, Any] | None:
+def get_target(target_id: int, db_path: str | None = None) -> dict[str, Any] | None:
+    if db_path is None:
+        db_path = DEFAULT_DB_PATH
     connection = sqlite3.connect(db_path)
     connection.row_factory = sqlite3.Row
     cu = connection.cursor()
@@ -67,7 +75,9 @@ def get_target(target_id: int, db_path: str = DEFAULT_DB_PATH) -> dict[str, Any]
     return target
 
 
-def delete_target(target_id: int, db_path: str = DEFAULT_DB_PATH) -> bool:
+def delete_target(target_id: int, db_path: str | None = None) -> bool:
+    if db_path is None:
+        db_path = DEFAULT_DB_PATH
     connection = sqlite3.connect(db_path)
     cu = connection.cursor()
     if cu.execute("DELETE FROM targets WHERE id = ?", (target_id,)).rowcount == 1:
