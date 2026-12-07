@@ -1,9 +1,9 @@
+import os
 import sqlite3
 from typing import Any
 
 
-DEFAULT_DB_PATH = "app/targets.db"
-
+DEFAULT_DB_PATH = os.getenv("NETPULSE_DB_PATH", "netpulse.db")
 
 def init_db(db_path: str | None = None) -> None:
     if db_path is None:
