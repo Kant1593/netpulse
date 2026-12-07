@@ -1,0 +1,42 @@
+services:
+  netpulse-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: netpulse:v0.3-local
+    container_name: netpulse-api
+    ports:
+      - "8000:8000"
+    environment:
+      - NETPULSE_DB_PATH=/data/netpulse.db
+    volumes:
+      - netpulse_data:/data
+    networks:
+      - netpulse-net
+
+    depends_on:
+      - mock-web
+      - mock-cache
+    restart: unless-stopped
+
+  mock-web:
+    image: nginx:alpine
+    container_name: netpulse-mock-web
+    networks:
+      - netpulse-net
+    restart: unless-stopped
+
+  mock-cache:
+    image: redis:7-alpine
+    container_name: netpulse-mock-cache
+    networks:
+      - netpulse-net
+    restart: unless-stopped
+
+
+volumes:
+  netpulse_data:
+
+networks:
+  netpulse-net:
+    driver: bridge
